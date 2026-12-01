@@ -9,6 +9,7 @@ MAXIMO_PRESTAMOS_POR_SOCIO = 3
 class Prestamo(models.Model):
     _name = 'biblioteca.prestamo'
     _description = 'Préstamo de libro'
+    _inherit = ['mail.thread', 'mail.activity.mixin']
     _order = 'fecha_prestamo desc, id desc'
 
     libro_id = fields.Many2one('biblioteca.libro', string='Libro', required=True, ondelete='restrict')
@@ -17,6 +18,7 @@ class Prestamo(models.Model):
     fecha_vencimiento = fields.Date(
         string='Vence el',
         required=True,
+        tracking=True,
         default=lambda self: fields.Date.context_today(self) + timedelta(days=14),
     )
     fecha_devolucion = fields.Date(string='Devuelto el', readonly=True)
@@ -25,6 +27,7 @@ class Prestamo(models.Model):
         string='Estado',
         required=True,
         default='borrador',
+        tracking=True,
     )
     dias_atraso = fields.Integer(string='Días de atraso', compute='_compute_dias_atraso')
 
