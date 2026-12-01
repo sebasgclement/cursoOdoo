@@ -10,8 +10,10 @@
         'views/biblioteca_libro_views.xml',
         'views/biblioteca_socio_views.xml',
         'views/biblioteca_prestamo_views.xml',
+        'wizard/devolver_wizard_views.xml',
         'views/biblioteca_templates.xml',
         'report/prestamo_report.xml',
+        
     ],
     'assets': {
         'web.assets_frontend': [

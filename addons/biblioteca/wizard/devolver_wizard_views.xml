@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_biblioteca_devolver_wizard_form" model="ir.ui.view">
+        <field name="name">biblioteca.devolver.wizard.form</field>
+        <field name="model">biblioteca.devolver.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <field name="prestamo_ids" widget="many2many_tags" />
+                    <field name="nota" />
+                </group>
+                <footer>
+                    <button name="action_confirmar" type="object" string="Devolver"
+                        class="btn-primary" />
+                    <button string="Cancelar" special="cancel" />
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_biblioteca_devolver_wizard" model="ir.actions.act_window">
+        <field name="name">Devolver préstamos</field>
+        <field name="res_model">biblioteca.devolver.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="binding_model_id" ref="model_biblioteca_prestamo" />
+        <field name="binding_view_types">list</field>
+    </record>
+</odoo>
