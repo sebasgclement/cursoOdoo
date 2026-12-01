@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_biblioteca_prestamo_list" model="ir.ui.view">
+        <field name="name">biblioteca.prestamo.list</field>
+        <field name="model">biblioteca.prestamo</field>
+        <field name="arch" type="xml">
+            <list decoration-danger="dias_atraso &gt; 0" decoration-muted="estado == 'devuelto'">
+                <field name="libro_id"/>
+                <field name="socio_id"/>
+                <field name="fecha_prestamo"/>
+                <field name="fecha_vencimiento"/>
+                <field name="dias_atraso"/>
+                <field name="estado" widget="badge"
+                       decoration-info="estado == 'borrador'"
+                       decoration-warning="estado == 'prestado'"
+                       decoration-success="estado == 'devuelto'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_biblioteca_prestamo_form" model="ir.ui.view">
+        <field name="name">biblioteca.prestamo.form</field>
+        <field name="model">biblioteca.prestamo</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_prestar" type="object" string="Prestar"
+                            class="btn-primary" invisible="estado != 'borrador'"/>
+                    <button name="action_devolver" type="object" string="Devolver"
+                            class="btn-primary" invisible="estado != 'prestado'"/>
+                    <field name="estado" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="libro_id" readonly="estado != 'borrador'"
+                                   domain="[('disponible', '=', True)]"/>
+                            <field name="socio_id" readonly="estado != 'borrador'"/>
+                        </group>
+                        <group>
+                            <field name="fecha_prestamo" readonly="estado != 'borrador'"/>
+                            <field name="fecha_vencimiento" readonly="estado == 'devuelto'"/>
+                            <field name="fecha_devolucion" invisible="estado != 'devuelto'"/>
+                            <field name="dias_atraso" invisible="estado == 'borrador'"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+
+    <record id="action_biblioteca_prestamo" model="ir.actions.act_window">
+        <field name="name">Préstamos</field>
+        <field name="res_model">biblioteca.prestamo</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_biblioteca_prestamos" name="Préstamos"
+              parent="menu_biblioteca_root" action="action_biblioteca_prestamo" sequence="30"/>
+</odoo>

@@ -1,5 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
+    <!-- GRUPO PROPIO: el que gestiona socios y prestamos -->
+    <record id="group_bibliotecario" model="res.groups">
+        <field name="name">Bibliotecario</field>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+
     <!-- NIVEL 2: usuarios internos solo ven los libros disponibles -->
     <record id="rule_libro_disponibles" model="ir.rule">
         <field name="name">Libros: solo disponibles</field>
@@ -16,5 +22,14 @@
         <field name="model_id" ref="model_biblioteca_libro"/>
         <field name="domain_force">[(1, '=', 1)]</field>
         <field name="groups" eval="[(4, ref('base.group_system'))]"/>
+    </record>
+
+    <!-- El bibliotecario tiene que ver TODOS los libros, tambien los prestados:
+         si no, no puede abrir los prestamos de libros que ya no estan disponibles. -->
+    <record id="rule_libro_bibliotecario_todos" model="ir.rule">
+        <field name="name">Libros: bibliotecario ve todos</field>
+        <field name="model_id" ref="model_biblioteca_libro"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('group_bibliotecario'))]"/>
     </record>
 </odoo>

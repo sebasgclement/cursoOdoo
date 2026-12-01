@@ -7,13 +7,25 @@
             <form>
                 <sheet>
                     <group>
-                        <field name="name"/>
-                        <field name="autor"/>
-                        <field name="anio_publicacion"/>
-                        <field name="paginas"/>
-                        <field name="disponible"/>
-                        <field name="precio_costo"/>
+                        <field name="name" />
+                        <field name="autor" />
+                        <field name="anio_publicacion" />
+                        <field name="paginas" />
+                        <field name="disponible" />
+                        <field name="precio_costo" />
                     </group>
+                    <notebook>
+                        <page string="Préstamos" groups="biblioteca.group_bibliotecario,base.group_system">
+                            <field name="prestamo_ids" readonly="1">
+                                <list>
+                                    <field name="socio_id" />
+                                    <field name="fecha_prestamo" />
+                                    <field name="fecha_devolucion" />
+                                    <field name="estado" />
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
                 </sheet>
             </form>
         </field>
@@ -24,10 +36,10 @@
         <field name="model">biblioteca.libro</field>
         <field name="arch" type="xml">
             <list>
-                <field name="name"/>
-                <field name="autor"/>
-                <field name="anio_publicacion"/>
-                <field name="disponible"/>
+                <field name="name" />
+                <field name="autor" />
+                <field name="anio_publicacion" />
+                <field name="disponible" />
             </list>
         </field>
     </record>
@@ -37,13 +49,13 @@
         <field name="model">biblioteca.libro</field>
         <field name="arch" type="xml">
             <kanban>
-                <field name="name"/>
-                <field name="autor"/>
-                <field name="disponible"/>
+                <field name="name" />
+                <field name="autor" />
+                <field name="disponible" />
                 <templates>
                     <t t-name="card">
-                        <field name="name" class="fw-bold"/>
-                        <div>Autor: <field name="autor"/></div>
+                        <field name="name" class="fw-bold" />
+                        <div>Autor: <field name="autor" /></div>
                     </t>
                 </templates>
             </kanban>
@@ -56,6 +68,7 @@
         <field name="view_mode">list,kanban,form</field>
     </record>
 
-    <menuitem id="menu_biblioteca_root" name="Biblioteca"/>
-    <menuitem id="menu_biblioteca_libros" name="Libros" parent="menu_biblioteca_root" action="action_biblioteca_libro"/>
+    <menuitem id="menu_biblioteca_root" name="Biblioteca" />
+    <menuitem id="menu_biblioteca_libros" name="Libros" parent="menu_biblioteca_root"
+        action="action_biblioteca_libro" />
 </odoo>

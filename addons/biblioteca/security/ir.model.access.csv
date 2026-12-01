@@ -1,3 +1,7 @@
 id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
 access_biblioteca_libro,biblioteca.libro,model_biblioteca_libro,base.group_user,1,1,1,0
 access_biblioteca_libro_admin,biblioteca.libro.admin,model_biblioteca_libro,base.group_system,1,1,1,1
+access_biblioteca_socio,biblioteca.socio,model_biblioteca_socio,group_bibliotecario,1,1,1,0
+access_biblioteca_socio_admin,biblioteca.socio.admin,model_biblioteca_socio,base.group_system,1,1,1,1
+access_biblioteca_prestamo,biblioteca.prestamo,model_biblioteca_prestamo,group_bibliotecario,1,1,1,0
+access_biblioteca_prestamo_admin,biblioteca.prestamo.admin,model_biblioteca_prestamo,base.group_system,1,1,1,1
